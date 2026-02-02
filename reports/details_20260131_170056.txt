@@ -1,0 +1,7 @@
+Detalii rulare (DemoQA Books):
+Exit status: 0
+
+Test: test_api_status_ok
+Status: PASS
+Durata: 5.88s
+--------------------------------------------------

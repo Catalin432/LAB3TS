@@ -1,0 +1,246 @@
+RAPORT TESTARE DemoQA Books
+Data: 2026-02-02 10:32:20
+================================================================================
+Total: 12 | PASS: 12 | FAIL: 0 | SKIP: 0 | Success: 100.0%
+================================================================================
+
+Nr. Test: 1 
+Nume Test: test_api_status_ok
+Tip Test: Baze de date
+Status: PASS
+Durata: 2.51s
+
+Scenariu: Verifica disponibilitatea serviciului de date (BookStore API)
+
+Pasi de reproducere:
+  1. Trimite GET request la endpoint-ul /BookStore/v1/Books
+  2. Verifica status code-ul raspunsului
+
+Rezultat asteptat: Status code = 200
+Rezultat real: Test executat cu succes
+
+================================================================================
+
+Nr. Test: 2 
+Nume Test: test_api_books_not_empty
+Tip Test: Baze de date
+Status: PASS
+Durata: 3.50s
+
+Scenariu: Verifica ca serviciul de date returneaza setul de carti
+
+Pasi de reproducere:
+  1. Trimite GET request la /BookStore/v1/Books
+  2. Verifica ca raspunsul contine field-ul 'books'
+  3. Verifica ca lista nu este goala
+
+Rezultat asteptat: Lista de carti contine cel putin o carte
+Rezultat real: Test executat cu succes
+
+================================================================================
+
+Nr. Test: 3 
+Nume Test: test_api_books_fields_valid
+Tip Test: Baze de date
+Status: PASS
+Durata: 2.61s
+
+Scenariu: Verifica integritatea datelor pentru fiecare carte
+
+Pasi de reproducere:
+  1. Trimite GET request la /BookStore/v1/Books
+  2. Pentru fiecare carte verifica campurile: isbn, title, author
+
+Rezultat asteptat: Toate cartile au campurile obligatorii completate
+Rezultat real: Test executat cu succes
+
+================================================================================
+
+Nr. Test: 4 
+Nume Test: test_xss_in_search_box
+Tip Test: Securitate
+Status: PASS
+Durata: 8.59s
+
+Scenariu: Verifica protectia impotriva XSS in campul de cautare
+
+Pasi de reproducere:
+  1. Acceseaza pagina Books
+  2. Introduce payload XSS in campul de cautare
+  3. Verifica faptul ca nu apare alert
+
+Rezultat asteptat: Scriptul nu se executa si inputul ramane ca text
+Rezultat real: Test executat cu succes
+
+URL: https://demoqa.com/books
+Title: DEMOQA
+
+================================================================================
+
+Nr. Test: 5 
+Nume Test: test_sql_injection_login
+Tip Test: Securitate
+Status: PASS
+Durata: 5.82s
+
+Scenariu: Verifica protectia impotriva SQL Injection la autentificare
+
+Pasi de reproducere:
+  1. Acceseaza pagina de Login
+  2. Introduce payload SQL injection la username si parola
+  3. Verifica ca autentificarea esueaza
+
+Rezultat asteptat: Payload-ul este respins, utilizatorul ramane pe /login
+Rezultat real: Test executat cu succes
+
+URL: https://demoqa.com/login
+Title: DEMOQA
+
+================================================================================
+
+Nr. Test: 6 
+Nume Test: test_books_page_loads
+Tip Test: Functionalitate
+Status: PASS
+Durata: 4.60s
+
+Scenariu: Verifica incarcarea paginii principale a catalogului (Books)
+
+Pasi de reproducere:
+  1. Acceseaza URL-ul https://demoqa.com/books
+  2. Verifica ca pagina se incarca complet
+  3. Verifica ca tabelul de carti este vizibil
+
+Rezultat asteptat: Pagina se incarca si lista de carti este vizibila
+Rezultat real: Test executat cu succes
+
+URL: https://demoqa.com/books
+Title: DEMOQA
+
+================================================================================
+
+Nr. Test: 7 
+Nume Test: test_logo_and_header_visible
+Tip Test: Functionalitate
+Status: PASS
+Durata: 7.51s
+
+Scenariu: Verifica elementele de baza ale interfetei (logo + meniu)
+
+Pasi de reproducere:
+  1. Acceseaza pagina Books
+  2. Verifica ca logo-ul este vizibil
+  3. Verifica ca meniul din stanga este vizibil
+
+Rezultat asteptat: Logo si meniu sunt afisate corect
+Rezultat real: Test executat cu succes
+
+URL: https://demoqa.com/books
+Title: DEMOQA
+
+================================================================================
+
+Nr. Test: 8 
+Nume Test: test_search_returns_results
+Tip Test: Functionalitate
+Status: PASS
+Durata: 4.58s
+
+Scenariu: Verifica functionalitatea de cautare (rezultate pozitive)
+
+Pasi de reproducere:
+  1. Acceseaza pagina Books
+  2. Introduce termenul 'Git'
+  3. Verifica rezultatele
+
+Rezultat asteptat: Se afiseaza carti cu 'Git' in titlu
+Rezultat real: Test executat cu succes
+
+URL: https://demoqa.com/books
+Title: DEMOQA
+
+================================================================================
+
+Nr. Test: 9 
+Nume Test: test_search_no_results
+Tip Test: Functionalitate
+Status: PASS
+Durata: 6.58s
+
+Scenariu: Verifica functionalitatea de cautare (fara rezultate)
+
+Pasi de reproducere:
+  1. Acceseaza pagina Books
+  2. Introduce un termen care nu exista
+  3. Verifica ca nu exista rezultate
+
+Rezultat asteptat: Nu exista rezultate pentru cautare
+Rezultat real: Test executat cu succes
+
+URL: https://demoqa.com/books
+Title: DEMOQA
+
+================================================================================
+
+Nr. Test: 10 
+Nume Test: test_open_book_details
+Tip Test: Functionalitate
+Status: PASS
+Durata: 30.21s
+
+Scenariu: Verifica navigarea intre pagini (lista -> detalii)
+
+Pasi de reproducere:
+  1. Acceseaza pagina Books
+  2. Click pe prima carte din lista
+  3. Verifica ca se deschide pagina de detalii
+
+Rezultat asteptat: Pagina de detalii contine informatii despre carte
+Rezultat real: Test executat cu succes
+
+URL: https://demoqa.com/books?book=9781449325862
+Title: DEMOQA
+
+================================================================================
+
+Nr. Test: 11 
+Nume Test: test_back_to_books_from_details
+Tip Test: Functionalitate
+Status: PASS
+Durata: 27.97s
+
+Scenariu: Verifica navigarea inversa (detalii -> lista)
+
+Pasi de reproducere:
+  1. Acceseaza o pagina de detalii carte
+  2. Revino la lista de carti
+  3. Verifica ca lista este vizibila
+
+Rezultat asteptat: Utilizatorul revine la pagina Books cu lista completa
+Rezultat real: Test executat cu succes
+
+URL: https://demoqa.com/books
+Title: DEMOQA
+
+================================================================================
+
+Nr. Test: 12 
+Nume Test: test_login_page_accessible
+Tip Test: Functionalitate
+Status: PASS
+Durata: 6.18s
+
+Scenariu: Verifica accesibilitatea paginii de autentificare
+
+Pasi de reproducere:
+  1. Acceseaza pagina de login
+  2. Verifica ca pagina se incarca
+  3. Verifica prezenta formularului de login
+
+Rezultat asteptat: Pagina de login este accesibila si afiseaza formularul
+Rezultat real: Test executat cu succes
+
+URL: https://demoqa.com/login
+Title: DEMOQA
+
+================================================================================

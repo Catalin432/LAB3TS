@@ -1,0 +1,21 @@
+Rezumat rulare (DemoQA Books):
+Total: 3
+PASS: 1
+FAIL: 2
+SKIP: 0
+Exit status: 1
+
+Configuratie:
+BASE_URL: https://demoqa.com/books
+HEADLESS: False
+WAIT: 20
+
+Teste trecute:
+tests/test_security.py::test_sql_injection_login
+
+Teste esuate:
+tests/test_ui_books.py::test_open_book_details
+tests/test_ui_books.py::test_back_to_books_from_details
+
+Teste sarite:
+(niciun test)

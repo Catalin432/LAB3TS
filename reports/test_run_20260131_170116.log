@@ -1,0 +1,39 @@
+2026-01-31 17:01:16,736 | INFO | Pornesc testele DemoQA Books
+2026-01-31 17:01:16,882 | INFO | START: test_api_status_ok
+2026-01-31 17:01:16,885 | INFO | API Books returneaza status 200
+2026-01-31 17:01:21,972 | INFO | PASS: test_api_status_ok (5.09s)
+2026-01-31 17:01:21,975 | INFO | START: test_api_books_not_empty
+2026-01-31 17:01:21,976 | INFO | API Books contine cheia 'books' si lista nevida
+2026-01-31 17:01:28,494 | INFO | PASS: test_api_books_not_empty (6.52s)
+2026-01-31 17:01:28,496 | INFO | START: test_api_books_fields_valid
+2026-01-31 17:01:28,497 | INFO | Verific campurile esentiale: isbn, title, author
+2026-01-31 17:01:34,015 | INFO | PASS: test_api_books_fields_valid (5.52s)
+2026-01-31 17:01:34,017 | INFO | START: test_xss_in_search_box
+2026-01-31 17:01:35,391 | INFO | Test XSS in search box: nu trebuie sa apara alert
+2026-01-31 17:01:43,302 | INFO | PASS: test_xss_in_search_box (9.27s)
+2026-01-31 17:01:45,558 | INFO | START: test_sql_injection_login
+2026-01-31 17:01:46,866 | INFO | Test SQL injection in login: login nu trebuie sa reusesca
+2026-01-31 17:01:54,917 | INFO | PASS: test_sql_injection_login (9.35s)
+2026-01-31 17:01:57,095 | INFO | START: test_books_page_loads
+2026-01-31 17:01:58,394 | INFO | Deschid pagina /books si verific tabelul de carti
+2026-01-31 17:02:01,835 | INFO | PASS: test_books_page_loads (4.68s)
+2026-01-31 17:02:04,009 | INFO | START: test_logo_and_header_visible
+2026-01-31 17:02:05,329 | INFO | Verific logo si meniul stang sunt vizibile
+2026-01-31 17:02:09,862 | INFO | PASS: test_logo_and_header_visible (5.84s)
+2026-01-31 17:02:12,068 | INFO | START: test_search_returns_results
+2026-01-31 17:02:13,397 | INFO | Caut un termen existent si verific ca apare cel putin un rezultat
+2026-01-31 17:02:17,953 | INFO | PASS: test_search_returns_results (5.87s)
+2026-01-31 17:02:20,115 | INFO | START: test_search_no_results
+2026-01-31 17:02:21,444 | INFO | Caut text random si verific ca nu exista rezultate
+2026-01-31 17:02:24,351 | INFO | PASS: test_search_no_results (4.22s)
+2026-01-31 17:02:26,499 | INFO | START: test_open_book_details
+2026-01-31 17:02:27,812 | INFO | Deschid detaliile unei carti si verific URL + titlul
+2026-01-31 17:02:55,527 | INFO | PASS: test_open_book_details (29.01s)
+2026-01-31 17:02:57,777 | INFO | START: test_back_to_books_from_details
+2026-01-31 17:02:59,079 | INFO | Din detalii revin in lista si verific ca tabelul este vizibil
+2026-01-31 17:03:33,413 | INFO | PASS: test_back_to_books_from_details (35.62s)
+2026-01-31 17:03:35,725 | INFO | START: test_login_page_accessible
+2026-01-31 17:03:37,072 | INFO | Accesez pagina de login din butonul Login
+2026-01-31 17:03:41,591 | INFO | PASS: test_login_page_accessible (5.85s)
+2026-01-31 17:03:43,760 | INFO | Rezumat salvat in fisierul de raport
+2026-01-31 17:03:43,761 | INFO | Detalii salvate in fisierul de raport

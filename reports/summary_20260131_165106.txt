@@ -1,0 +1,21 @@
+Rezumat rulare (DemoQA Books):
+Total: 2
+PASS: 2
+FAIL: 0
+SKIP: 0
+Exit status: 0
+
+Configuratie:
+BASE_URL: https://demoqa.com/books
+HEADLESS: False
+WAIT: 20
+
+Teste trecute:
+tests/test_ui_books.py::test_open_book_details
+tests/test_ui_books.py::test_back_to_books_from_details
+
+Teste esuate:
+(niciun test)
+
+Teste sarite:
+(niciun test)

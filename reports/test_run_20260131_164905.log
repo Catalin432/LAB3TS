@@ -1,0 +1,6 @@
+2026-01-31 16:49:06,037 | INFO | Pornesc testele DemoQA Books
+2026-01-31 16:49:07,580 | INFO | Deschid detaliile unei carti si verific URL + titlul
+2026-01-31 16:49:33,885 | ERROR | FAIL: test_open_book_details | Screenshot: C:\Users\Asus\Desktop\TSlab3\reports\screenshots\test_open_book_details_20260131_164933.png
+2026-01-31 16:49:37,798 | INFO | Din detalii revin in lista si verific ca tabelul este vizibil
+2026-01-31 16:50:08,695 | INFO | PASS: test_back_to_books_from_details
+2026-01-31 16:50:10,994 | INFO | Rezumat salvat in fisierul de raport

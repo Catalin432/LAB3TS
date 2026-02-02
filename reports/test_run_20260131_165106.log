@@ -1,0 +1,6 @@
+2026-01-31 16:51:06,988 | INFO | Pornesc testele DemoQA Books
+2026-01-31 16:51:08,547 | INFO | Deschid detaliile unei carti si verific URL + titlul
+2026-01-31 16:51:39,526 | INFO | PASS: test_open_book_details
+2026-01-31 16:51:43,108 | INFO | Din detalii revin in lista si verific ca tabelul este vizibil
+2026-01-31 16:52:12,526 | INFO | PASS: test_back_to_books_from_details
+2026-01-31 16:52:14,813 | INFO | Rezumat salvat in fisierul de raport

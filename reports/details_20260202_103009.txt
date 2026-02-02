@@ -1,0 +1,69 @@
+Detalii rulare (DemoQA Books):
+Exit status: 0
+
+Test: test_api_status_ok
+Status: PASS
+Durata: 2.51s
+--------------------------------------------------
+Test: test_api_books_not_empty
+Status: PASS
+Durata: 3.50s
+--------------------------------------------------
+Test: test_api_books_fields_valid
+Status: PASS
+Durata: 2.61s
+--------------------------------------------------
+Test: test_xss_in_search_box
+Status: PASS
+Durata: 8.59s
+URL: https://demoqa.com/books
+Title: DEMOQA
+--------------------------------------------------
+Test: test_sql_injection_login
+Status: PASS
+Durata: 5.82s
+URL: https://demoqa.com/login
+Title: DEMOQA
+--------------------------------------------------
+Test: test_books_page_loads
+Status: PASS
+Durata: 4.60s
+URL: https://demoqa.com/books
+Title: DEMOQA
+--------------------------------------------------
+Test: test_logo_and_header_visible
+Status: PASS
+Durata: 7.51s
+URL: https://demoqa.com/books
+Title: DEMOQA
+--------------------------------------------------
+Test: test_search_returns_results
+Status: PASS
+Durata: 4.58s
+URL: https://demoqa.com/books
+Title: DEMOQA
+--------------------------------------------------
+Test: test_search_no_results
+Status: PASS
+Durata: 6.58s
+URL: https://demoqa.com/books
+Title: DEMOQA
+--------------------------------------------------
+Test: test_open_book_details
+Status: PASS
+Durata: 30.21s
+URL: https://demoqa.com/books?book=9781449325862
+Title: DEMOQA
+--------------------------------------------------
+Test: test_back_to_books_from_details
+Status: PASS
+Durata: 27.97s
+URL: https://demoqa.com/books
+Title: DEMOQA
+--------------------------------------------------
+Test: test_login_page_accessible
+Status: PASS
+Durata: 6.18s
+URL: https://demoqa.com/login
+Title: DEMOQA
+--------------------------------------------------

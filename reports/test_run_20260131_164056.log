@@ -1,0 +1,26 @@
+2026-01-31 16:40:57,028 | INFO | Pornesc testele DemoQA Books
+2026-01-31 16:40:57,099 | INFO | API Books returneaza status 200
+2026-01-31 16:40:59,630 | INFO | PASS: test_api_status_ok
+2026-01-31 16:40:59,630 | INFO | API Books contine cheia 'books' si lista nevida
+2026-01-31 16:41:02,108 | INFO | PASS: test_api_books_not_empty
+2026-01-31 16:41:02,110 | INFO | Verific campurile esentiale: isbn, title, author
+2026-01-31 16:41:04,588 | INFO | PASS: test_api_books_fields_valid
+2026-01-31 16:41:05,703 | INFO | Test XSS in search box: nu trebuie sa apara alert
+2026-01-31 16:41:12,776 | INFO | PASS: test_xss_in_search_box
+2026-01-31 16:41:16,353 | INFO | Test SQL injection in login: login nu trebuie sa reusesca
+2026-01-31 16:41:20,577 | ERROR | FAIL: test_sql_injection_login | Screenshot: C:\Users\Asus\Desktop\TSlab3\reports\screenshots\test_sql_injection_login_20260131_164120.png
+2026-01-31 16:41:24,349 | INFO | Deschid pagina /books si verific tabelul de carti
+2026-01-31 16:41:27,360 | INFO | PASS: test_books_page_loads
+2026-01-31 16:41:30,914 | INFO | Verific logo si meniul stang sunt vizibile
+2026-01-31 16:41:35,117 | INFO | PASS: test_logo_and_header_visible
+2026-01-31 16:41:38,625 | INFO | Caut un termen existent si verific ca apare cel putin un rezultat
+2026-01-31 16:41:42,799 | INFO | PASS: test_search_returns_results
+2026-01-31 16:41:46,258 | INFO | Caut text random si verific ca nu exista rezultate
+2026-01-31 16:42:09,773 | ERROR | FAIL: test_search_no_results | Screenshot: C:\Users\Asus\Desktop\TSlab3\reports\screenshots\test_search_no_results_20260131_164209.png
+2026-01-31 16:42:13,325 | INFO | Deschid detaliile unei carti si verific URL + titlul
+2026-01-31 16:42:40,168 | ERROR | FAIL: test_open_book_details | Screenshot: C:\Users\Asus\Desktop\TSlab3\reports\screenshots\test_open_book_details_20260131_164239.png
+2026-01-31 16:42:43,812 | INFO | Din detalii revin in lista si verific ca tabelul este vizibil
+2026-01-31 16:43:10,883 | ERROR | FAIL: test_back_to_books_from_details | Screenshot: C:\Users\Asus\Desktop\TSlab3\reports\screenshots\test_back_to_books_from_details_20260131_164310.png
+2026-01-31 16:43:14,483 | INFO | Accesez pagina de login din butonul Login
+2026-01-31 16:43:19,509 | INFO | PASS: test_login_page_accessible
+2026-01-31 16:43:21,828 | INFO | Rezumat salvat in fisierul de raport

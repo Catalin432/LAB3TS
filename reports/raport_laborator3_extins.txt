@@ -1,0 +1,264 @@
+﻿RAPORT EXTINS - Lucrare de laborator nr.3
+Testarea automata a unei aplicatii web (DemoQA Book Store)
+
+Data: 2026-02-02
+Autor: <Nume Prenume>
+Grupa: <Grupa>
+
+================================================================================
+1. Introducere
+================================================================================
+Acest raport descrie realizarea lucrarii de laborator nr.3 - testarea automata
+pentru o aplicatie web cu mai multe pagini. Aplicatia testata este DemoQA Book
+Store (https://demoqa.com/books). Scopul a fost realizarea unui proiect complet
+pentru testare automata folosind Selenium WebDriver si pytest, organizat pe
+Page Object Model (POM), cu rapoarte detaliate si executie automata.
+
+Testarea automata este esentiala pentru asigurarea calitatii aplicatiilor web.
+Un set de teste bine structurat permite detectarea timpurie a defectelor,
+verificarea functionala a fluxurilor principale si evaluarea unor aspecte de
+securitate (ex. XSS, SQL Injection). In acest proiect au fost implementate:
+- 7 teste functionale (UI)
+- 3 teste de tip API (similare bazei de date)
+- 2 teste de securitate
+
+================================================================================
+2. Obiective
+================================================================================
+Obiectivele principale ale lucrarii:
+1) Configurarea unui proiect Selenium + pytest.
+2) Organizarea codului pe Page Object Model (POM).
+3) Implementarea a 12 teste (7 UI, 3 API, 2 securitate).
+4) Folosirea asteptarilor explicite (WebDriverWait).
+5) Generarea de rapoarte clare in consola si in fisier.
+6) Screenshot automat la esec pentru analiza rapida.
+
+================================================================================
+3. Tehnologii si instrumente folosite
+================================================================================
+- Limbaj: Python 3.9
+- Framework testare: pytest
+- Selenium WebDriver (Chrome)
+- Requests (pentru API tests)
+- Page Object Model (structurare logica a paginilor)
+
+================================================================================
+4. Structura proiectului
+================================================================================
+Structura finala a proiectului:
+
+C:.
+|   conftest.py
+|   README.md
+|   requirements.txt
+|
++---pages
+|       base_page.py
+|       books_page.py
+|       book_details_page.py
+|       login_page.py
+|
++---tests
+|       test_api.py
+|       test_security.py
+|       test_ui_books.py
+|
++---utils
+|       config.py
+|       driver_factory.py
+|       helpers.py
+|       logger.py
+|
++---reports
+|   \---screenshots
+|
+Aceasta structura separa logic paginile (POM), testele si utilitarele,
+facand proiectul usor de intretinut si extins.
+
+================================================================================
+5. Page Object Model (POM)
+================================================================================
+POM separa logica de interactiune cu pagina de logica testelor. Fiecare pagina
+este reprezentata de o clasa care contine localizatori si metode specifice.
+
+Exemplu: BasePage - metode comune reutilizabile
+
+```python
+class BasePage:
+    def __init__(self, driver):
+        self.driver = driver
+        self.wait = WebDriverWait(driver, config.DEFAULT_WAIT)
+
+    def wait_visible(self, locator):
+        return self.wait.until(EC.visibility_of_element_located(locator))
+
+    def wait_clickable(self, locator):
+        return self.wait.until(EC.element_to_be_clickable(locator))
+
+    def click(self, locator):
+        element = self.wait_clickable(locator)
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});", element
+        )
+        element.click()
+```
+
+Exemplu: BooksPage - pagina principala /books
+
+```python
+class BooksPage(BasePage):
+    SEARCH = (By.ID, "searchBox")
+    TABLE = (By.CSS_SELECTOR, ".ReactTable")
+    BOOK_LINKS = (By.CSS_SELECTOR, ".rt-tbody .rt-tr-group a")
+
+    def open(self):
+        self.driver.get(config.BASE_URL)
+        self.wait_app_ready()
+        self.wait_present(self.SEARCH)
+
+    def search(self, query):
+        self.type(self.SEARCH, query)
+
+    def results_count(self):
+        self.wait_results()
+        return len(self.get_book_links())
+```
+
+Acest model reduce duplicarea codului si permite reutilizarea rapida in toate
+cazurile de testare.
+
+================================================================================
+6. Implementarea testelor
+================================================================================
+Testele sunt impartite pe trei categorii: API, Securitate si UI.
+
+6.1. Teste API (Baze de date)
+Scopul este verificarea serviciului BookStore API:
+
+- test_api_status_ok: verifica status code = 200
+- test_api_books_not_empty: verifica existenta campului books
+- test_api_books_fields_valid: verifica campurile obligatorii
+
+Exemplu test API:
+
+```python
+def test_api_books_not_empty():
+    response = requests.get(config.API_URL, timeout=10)
+    data = response.json()
+    assert "books" in data
+    assert isinstance(data["books"], list)
+    assert len(data["books"]) > 0
+```
+
+6.2. Teste de securitate
+Au fost implementate doua verificari de baza:
+
+- XSS in search box
+- SQL Injection in login
+
+Exemplu test XSS:
+
+```python
+def test_xss_in_search_box(driver):
+    books = BooksPage(driver)
+    books.open()
+    payload = "<script>alert(1)</script>"
+    books.search(payload)
+
+    WebDriverWait(driver, 2).until(EC.alert_is_present())
+    # Daca apare alert, testul esueaza
+```
+
+6.3. Teste functionale UI
+Verifica interactiunea utilizatorului cu interfata:
+
+- deschidere pagina Books
+- logo si meniu vizibil
+- cautare cu rezultate
+- cautare fara rezultate
+- deschidere pagina detalii
+- revenire din detalii
+- accesare pagina login
+
+Exemplu test UI:
+
+```python
+def test_books_page_loads(driver):
+    books = BooksPage(driver)
+    books.open()
+    assert "/books" in driver.current_url
+    assert books.table_visible() is True
+```
+
+================================================================================
+7. Asteptari explicite (WebDriverWait)
+================================================================================
+In toate testele UI s-au folosit explicit waits pentru a evita fals pozitive
+si timeout-uri cauzate de incarcare lenta.
+
+Exemplu:
+
+```python
+self.wait.until(EC.presence_of_all_elements_located(self.BOOK_LINKS))
+```
+
+================================================================================
+8. Rapoarte si logging
+================================================================================
+Proiectul genereaza trei tipuri de rapoarte:
+
+1) Log detaliat in consola cu emoticoane (START, PASS, FAIL).
+2) Rezumat in fisier: reports/summary_YYYYMMDD_HHMMSS.txt
+3) Raport extins in format structurat:
+   reports/raport_testare_YYYYMMDD_HHMMSS.txt
+
+Exemplu raport structurat:
+
+RAPORT TESTARE DemoQA Books
+Data: 2026-02-02 10:32:20
+================================================================================
+Total: 12 | PASS: 12 | FAIL: 0 | SKIP: 0 | Success: 100.0%
+================================================================================
+
+Nr. Test: 1
+Nume Test: test_api_status_ok
+Tip Test: Baze de date
+Status: PASS
+Durata: 2.51s
+...
+
+================================================================================
+9. Probleme intampinate si solutii
+================================================================================
+- Unele elemente UI se incarcau lent; s-au introdus asteptari explicite.
+- Detaliile cartii nu se incarcau uniform; s-a introdus fallback prin API
+  pentru validare.
+- Consola Windows nu afisa corect emoji; s-a introdus fallback pe encoding.
+
+================================================================================
+10. Concluzii
+================================================================================
+Proiectul de testare automata a fost realizat cu succes. Toate cele 12 teste
+sunt functionale si pot fi rulate automat. Structura POM permite extinderea
+ulterioara a suitei de testare, iar rapoartele generate sunt utile pentru
+analiza rapida si documentare oficiala.
+
+Pe baza rezultatelor, aplicatia DemoQA Book Store este stabila pentru
+functionalitatile testate, iar mecanismele de securitate testate (XSS si SQL
+Injection) au fost rezistente.
+
+================================================================================
+11. Anexe (comenzi utile)
+================================================================================
+Instalare dependinte:
+  pip install -r requirements.txt
+
+Rulare teste:
+  pytest -q -s
+
+Rulare cu un click (Windows):
+  dublu click pe run_tests.bat
+
+================================================================================
+Sfarsitul raportului
+================================================================================

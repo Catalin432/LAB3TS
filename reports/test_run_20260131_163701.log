@@ -1,0 +1,3 @@
+2026-01-31 16:37:01,754 | INFO | Pornesc testele DemoQA Books
+2026-01-31 16:37:01,827 | INFO | API Books returneaza status 200
+2026-01-31 16:37:04,407 | INFO | PASS: test_api_status_ok

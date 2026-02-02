@@ -1,0 +1,10 @@
+2026-01-31 16:44:37,750 | INFO | Pornesc testele DemoQA Books
+2026-01-31 16:44:39,224 | INFO | Test SQL injection in login: login nu trebuie sa reusesca
+2026-01-31 16:44:46,607 | ERROR | FAIL: test_sql_injection_login | Screenshot: C:\Users\Asus\Desktop\TSlab3\reports\screenshots\test_sql_injection_login_20260131_164446.png
+2026-01-31 16:44:50,582 | INFO | Caut text random si verific ca nu exista rezultate
+2026-01-31 16:44:54,619 | INFO | PASS: test_search_no_results
+2026-01-31 16:44:58,169 | INFO | Deschid detaliile unei carti si verific URL + titlul
+2026-01-31 16:45:22,963 | ERROR | FAIL: test_open_book_details | Screenshot: C:\Users\Asus\Desktop\TSlab3\reports\screenshots\test_open_book_details_20260131_164522.png
+2026-01-31 16:45:26,560 | INFO | Din detalii revin in lista si verific ca tabelul este vizibil
+2026-01-31 16:45:52,130 | ERROR | FAIL: test_back_to_books_from_details | Screenshot: C:\Users\Asus\Desktop\TSlab3\reports\screenshots\test_back_to_books_from_details_20260131_164551.png
+2026-01-31 16:45:54,457 | INFO | Rezumat salvat in fisierul de raport

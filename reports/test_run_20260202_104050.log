@@ -1,0 +1,7 @@
+2026-02-02 10:40:50,468 | INFO | Pornesc testele DemoQA Books
+2026-02-02 10:40:50,689 | INFO | START: test_api_status_ok
+2026-02-02 10:40:50,691 | INFO | API Books returneaza status 200
+2026-02-02 10:40:53,204 | INFO | PASS: test_api_status_ok (2.51s)
+2026-02-02 10:40:53,210 | INFO | Rezumat salvat in fisierul de raport
+2026-02-02 10:40:53,211 | INFO | Detalii salvate in fisierul de raport
+2026-02-02 10:40:53,211 | INFO | Raport testare salvat in fisierul de raport

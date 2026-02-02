@@ -1,0 +1,26 @@
+2026-01-31 16:53:38,244 | INFO | Pornesc testele DemoQA Books
+2026-01-31 16:53:38,414 | INFO | API Books returneaza status 200
+2026-01-31 16:53:42,088 | INFO | PASS: test_api_status_ok
+2026-01-31 16:53:42,091 | INFO | API Books contine cheia 'books' si lista nevida
+2026-01-31 16:53:45,222 | INFO | PASS: test_api_books_not_empty
+2026-01-31 16:53:45,224 | INFO | Verific campurile esentiale: isbn, title, author
+2026-01-31 16:53:47,885 | INFO | PASS: test_api_books_fields_valid
+2026-01-31 16:53:49,201 | INFO | Test XSS in search box: nu trebuie sa apara alert
+2026-01-31 16:53:55,817 | INFO | PASS: test_xss_in_search_box
+2026-01-31 16:53:59,347 | INFO | Test SQL injection in login: login nu trebuie sa reusesca
+2026-01-31 16:54:05,393 | INFO | PASS: test_sql_injection_login
+2026-01-31 16:54:08,874 | INFO | Deschid pagina /books si verific tabelul de carti
+2026-01-31 16:54:13,956 | INFO | PASS: test_books_page_loads
+2026-01-31 16:54:17,467 | INFO | Verific logo si meniul stang sunt vizibile
+2026-01-31 16:54:23,239 | INFO | PASS: test_logo_and_header_visible
+2026-01-31 16:54:26,771 | INFO | Caut un termen existent si verific ca apare cel putin un rezultat
+2026-01-31 16:54:32,426 | INFO | PASS: test_search_returns_results
+2026-01-31 16:54:35,957 | INFO | Caut text random si verific ca nu exista rezultate
+2026-01-31 16:54:40,426 | INFO | PASS: test_search_no_results
+2026-01-31 16:54:43,904 | INFO | Deschid detaliile unei carti si verific URL + titlul
+2026-01-31 16:55:11,596 | INFO | PASS: test_open_book_details
+2026-01-31 16:55:15,282 | INFO | Din detalii revin in lista si verific ca tabelul este vizibil
+2026-01-31 16:55:42,513 | INFO | PASS: test_back_to_books_from_details
+2026-01-31 16:55:46,186 | INFO | Accesez pagina de login din butonul Login
+2026-01-31 16:55:50,146 | INFO | PASS: test_login_page_accessible
+2026-01-31 16:55:52,323 | INFO | Rezumat salvat in fisierul de raport
